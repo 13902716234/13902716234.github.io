@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>汕澄资讯 · 内部安装</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1a1a; --sub:#6b7280;
+    --brand:#c8302f; --line:#e6e8eb;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;padding:24px 20px 40px;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  .head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .head img{width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+  .head h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.5px}
+  .head p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}
+  .meta dt{color:var(--sub)}
+  .meta dd{margin:0;font-weight:600;word-break:break-all}
+  .btn{
+    display:block;width:100%;padding:16px;border:0;border-radius:12px;
+    background:var(--brand);color:#fff;font-size:17px;font-weight:600;letter-spacing:1px;
+    cursor:pointer;font-family:inherit;
+  }
+  .btn:active{opacity:.85}
+  .btn[disabled]{background:#c9ccd1;cursor:not-allowed}
+  .hint{font-size:13px;color:var(--sub);margin:14px 0 0}
+  ol.steps{margin:12px 0 0;padding-left:20px;font-size:14px;color:#374151}
+  ol.steps li{margin-bottom:8px}
+  .warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px 16px;font-size:13px;color:#9a3412}
+  .warn b{color:#c2410c}
+  code{background:#f3f4f6;padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
+  .foot{text-align:center;font-size:12px;color:#9ca3af;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <img src="icon.png" alt="icon">
+    <div>
+      <h1>汕澄资讯</h1>
+      <p>政务资讯语音简报 · 内部测试版</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <dl class="meta">
+      <dt>版本</dt><dd>1.1.0（1010000）</dd>
+      <dt>包大小</dt><dd>349 KB</dd>
+      <dt>系统要求</dt><dd>HarmonyOS 6.1.1 及以上</dd>
+      <dt>授权设备</dt><dd>1 台真机（需在名单内）</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <b style="font-size:15px">本版更新（1.1.0）</b>
+    <ul class="steps" style="list-style:disc">
+      <li>新增「收藏」：列表每条右侧星标、播放条星标、详情页底部按钮，三处都能收藏</li>
+      <li>收藏需手机号登录一次，之后长期免码；不登录也能照常听、照常看</li>
+      <li>收藏的条目会存一份本机副本，超过 7 天归档清理后仍可回听</li>
+      <li>修正隐私说明文案（原写「不收集手机号」，与实际不符）</li>
+    </ul>
+    <p class="hint">直接覆盖安装即可，原有的收听记录与登录状态都保留，不需先卸载。</p>
+  </div>
+
+  <div class="card">
+    <button class="btn" id="install">安装 / 更新到本机</button>
+    <p class="hint">必须用<b>华为浏览器</b>打开本页，其他浏览器可能无法拉起系统安装器。</p>
+  </div>
+
+  <div class="card">
+    <b style="font-size:15px">安装步骤</b>
+    <ol class="steps">
+      <li>用华为浏览器打开本页</li>
+      <li>点上方「安装 / 更新到本机」</li>
+      <li>系统弹出安装确认，点「安装」</li>
+      <li>若提示「无法验证应用」，说明本机 UDID 不在授权名单内</li>
+    </ol>
+  </div>
+
+  <div class="warn">
+    <b>仅限授权设备。</b>本安装包绑定了 1 台真机的 UDID，其他设备安装会被系统拒绝。描述文件有效期至 2027-05-24，到期需重新发布。
+  </div>
+
+  <p class="foot">汕澄资讯 · 内部测试分发（B 通道）</p>
+</div>
+
+<script>
+(function () {
+  // B 通道：无 query 参数托管，用于排查「?sharecode= 是否触发 10006」
+  var MANIFEST = 'https://13902716234.github.io/manifest.json5';
+  var DEEPLINK = 'store://enterprise/manifest?url=' + encodeURIComponent(MANIFEST);
+  var btn = document.getElementById('install');
+
+  btn.addEventListener('click', function () {
+    window.location.href = DEEPLINK;
+    setTimeout(function () {
+      if (!document.hidden) {
+        alert('未能拉起安装器。\n\n请确认：\n1. 当前用的是华为浏览器\n2. 本机 UDID 已在授权名单内');
+      }
+    }, 2500);
+  });
+
+  console.log('DeepLink =', DEEPLINK);
+})();
+</script>
+</body>
+</html>
